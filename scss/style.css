@@ -217,10 +217,6 @@ textarea:focus-visible {
 
 .button--small {
   padding: 10px 24px;
-  background: linear-gradient(151deg, #006bd6 0%, #b0c0cf 100%);
-  box-shadow: 0 3px 7.3px rgba(0, 0, 0, 0.25);
-  color: #ffffff;
-  font-family: "Unbounded", sans-serif;
   font-size: 16px;
   font-weight: 600;
 }
@@ -459,7 +455,7 @@ textarea:focus-visible {
 .page--product:before {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: 20%;
   right: 0;
   width: 100%;
   height: stretch;
@@ -825,13 +821,31 @@ textarea:focus-visible {
   position: relative;
   z-index: 1;
 }
-.products__card {
+.products__container {
   margin-top: clamp(1.25rem, 2.448vw + -0.364rem, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  gap: clamp(1.25rem, 7.344vw + -3.592rem, 5rem);
+}
+.products__container-tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  height: fit-content;
+  gap: 5px;
+}
+.products__card {
   border-radius: 30px;
   background: rgba(217, 217, 217, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
   padding: 40px;
+}
+.products__card-title {
+  margin-bottom: clamp(1.25rem, 2.448vw + -0.364rem, 2.5rem);
+  font-size: clamp(1rem, 1.102vw + 0.274rem, 1.563rem);
+  font-weight: 700;
+  font-family: "Unbounded", sans-serif;
 }
 .products__tabs {
   display: flex;
@@ -1265,7 +1279,7 @@ textarea:focus-visible {
 }
 
 .site-footer {
-  margin-top: clamp(3.125rem, 8.568vw + -2.524rem, 7.5rem);
+  margin-top: clamp(3.125rem, 6.12vw + -0.91rem, 6.25rem);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   background: #2b2b2b;
   position: relative;
@@ -1367,11 +1381,11 @@ textarea:focus-visible {
 }
 
 .page--product .site-footer {
-  margin-top: 223px;
+  margin-top: 100px;
 }
 
 .page--requisites .site-footer {
-  margin-top: 89px;
+  margin-top: 100px;
 }
 
 .site-footer__contacts {
@@ -1649,6 +1663,7 @@ textarea:focus-visible {
   height: 100%;
   display: block;
   object-fit: contain;
+  object-position: top;
 }
 .product-related__name {
   font-size: 16px;
@@ -1737,6 +1752,7 @@ textarea:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.2);
   overflow: hidden;
   padding: 30px;
+  z-index: 1;
 }
 .dealer-benefits__item h3 {
   font-family: "Unbounded", sans-serif;
@@ -1813,6 +1829,7 @@ textarea:focus-visible {
   flex-wrap: wrap;
   column-gap: 43px;
   align-content: start;
+  z-index: 1;
 }
 .dealer-card h2 {
   font-family: "Unbounded", sans-serif;
@@ -2601,7 +2618,7 @@ textarea:focus-visible {
   }
   .page--product .site-footer,
   .page--requisites .site-footer {
-    margin-top: 58px;
+    margin-top: 50px;
   }
   .site-footer__nav {
     gap: 12px 20px;

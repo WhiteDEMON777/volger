@@ -74,6 +74,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   new Swiper('.product-related__grid', {
+    loop: true,
     navigation: {
       nextEl: '.product-related__next',
       prevEl: '.product-related__prev',
@@ -91,12 +92,8 @@ window.addEventListener('DOMContentLoaded', () => {
         slidesPerView: 2.8,
         spaceBetween: 25,
       },
-      1350: {
-        slidesPerView: 3.8,
-        spaceBetween: 25,
-      },
       1800: {
-        slidesPerView: 4.8,
+        slidesPerView: 3.8,
         spaceBetween: 35,
       },
     },
