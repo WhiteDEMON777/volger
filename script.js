@@ -135,10 +135,14 @@ window.addEventListener('DOMContentLoaded', () => {
   if (tabs.length) tabs.forEach((tab) => tabLogic(tab));
 
   function tabLogic(tab) {
-    const triggers = tab.querySelectorAll('.tab__item');
-    const contents = tab.querySelectorAll('.tab__content');
-    const tabList = tab.querySelector('.tab__list');
-    const tabContainer = tab.querySelector('.tab__container');
+    const triggers = [...tab.querySelectorAll('.tab__item')]
+      .filter((trigger) => trigger.closest('.tab') === tab);
+    const contents = [...tab.querySelectorAll('.tab__content')]
+      .filter((content) => content.closest('.tab') === tab);
+    const arrowAnimate = [...tab.querySelectorAll('.about__mission-quote')]
+      .find((quote) => quote.closest('.tab') === tab);
+    let opacityTimer;
+    let arrowTimer;
 
     const open = tab.getAttribute('data-open') || 1;
 
@@ -161,6 +165,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
     const clickHandler = (event) => {
+      clearTimeout(opacityTimer);
+      clearTimeout(arrowTimer);
+
       triggers.forEach((t) => {
         t.classList.remove('tab__item--active');
       });
@@ -171,26 +178,26 @@ window.addEventListener('DOMContentLoaded', () => {
       });
 
       const index = event.currentTarget.getAttribute('data-tab');
-      const arrowAnimate = document.querySelector('.about__mission-quote');
 
       if(arrowAnimate) {
         if (index !== '2') {
           arrowAnimate.classList.remove('about__mission-quote--open');
         }
           if(index === '2') {
-            setTimeout(() => {
+            arrowTimer = setTimeout(() => {
                 arrowAnimate.classList.add('about__mission-quote--open');
             }, 380)
           }
 
       }
-      const selectedTrigger = tabList.querySelector(`[data-tab="${index}"]`);
+      const selectedTrigger = triggers.find((trigger) => trigger.getAttribute('data-tab') === index);
       selectedTrigger?.classList.add('tab__item--active');
 
-      const selectedContent = tabContainer.querySelector(`[data-tab="${index}"]`);
+      const selectedContent = contents.find((content) => content.getAttribute('data-tab') === index);
+      if (!selectedContent) return;
       selectedContent.classList.add('tab__content--active');
 
-      setTimeout(() => {
+      opacityTimer = setTimeout(() => {
         selectedContent.classList.add('tab__content--opacity');
       }, 200);
     };
@@ -199,6 +206,19 @@ window.addEventListener('DOMContentLoaded', () => {
     triggers.forEach((trigger) => {
       trigger.addEventListener('click', clickHandler);
     });
+
+    if (tab.matches('.products__container') && triggers.length) {
+      const switchCategory = (direction) => {
+        const activeIndex = triggers.findIndex((trigger) =>
+          trigger.classList.contains('tab__item--active')
+        );
+        const nextIndex = (activeIndex + direction + triggers.length) % triggers.length;
+        triggers[nextIndex].click();
+      };
+
+      tab.querySelector('.products__prev')?.addEventListener('click', () => switchCategory(-1));
+      tab.querySelector('.products__next')?.addEventListener('click', () => switchCategory(1));
+    }
   }
 
   const cookie = document.querySelector('.cookie');

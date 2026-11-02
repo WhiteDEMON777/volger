@@ -942,6 +942,28 @@ textarea:focus-visible{
       height: fit-content;
       gap: 5px;
     }
+    .tab__container {
+      position: relative;
+      @include hover {
+        .products__nav {
+          opacity: 1;
+        }
+      }
+    }
+  }
+  &__nav {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    @include tr(opacity);
+    .sliderNavigateBtn--right {
+      right: -65px;
+    }
+    .sliderNavigateBtn--left {
+      left: -65px;
+    }
   }
   &__card {
     border-radius: $radius-card;
@@ -1636,7 +1658,17 @@ textarea:focus-visible{
 
 .product-docs {
   margin-top: 50px;
-
+  &__comp {
+    gap: 15px;
+    .product-docs__item {
+      span {
+        font-size: 15px;
+      }
+      p {
+        text-decoration: none;
+      }
+    }
+  }
   .about {
     &__tab {
       width: auto;
@@ -1751,7 +1783,6 @@ textarea:focus-visible{
 .product-related {
   &__grid {
     margin-top: 50px;
-    overflow: visible;
     @include hover {
       .product-related__nav {
         opacity: 1;
@@ -2544,7 +2575,9 @@ textarea:focus-visible{
       top: 210px;
     }
   }
-
+  .products__nav {
+    display: none;
+  }
   .contact-block__form-card .form {
     width: 100%;
   }
@@ -2683,6 +2716,12 @@ textarea:focus-visible{
     &__name {
       font-size: 20px;
     }
+    &__container {
+      grid-template-columns: 100%;
+      &-tabs {
+        align-items: flex-start;
+      }
+    }
     &__card {
       padding: 20px;
     }
@@ -2727,8 +2766,12 @@ textarea:focus-visible{
       min-height: 184px;
     }
     &__layout {
-      background: rgba(217, 217, 217, 0.1);
+      background: #d9d9d90a;
       border-radius: 10px;
+      display: flex;
+      flex-direction: column-reverse;
+      padding: 20px;
+      align-items: center;
       gap: 20px;
     }
     &__info  {
@@ -2737,6 +2780,7 @@ textarea:focus-visible{
       .button--primary {
         align-self: center;
         min-width: fit-content;
+        font-size: 14px;
       }
     }
   }

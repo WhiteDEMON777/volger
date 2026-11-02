@@ -834,6 +834,28 @@ textarea:focus-visible {
   height: fit-content;
   gap: 5px;
 }
+.products__container .tab__container {
+  position: relative;
+}
+@media (hover: hover) {
+  .products__container .tab__container:hover .products__nav {
+    opacity: 1;
+  }
+}
+.products__nav {
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.38s ease-in-out;
+}
+.products__nav .sliderNavigateBtn--right {
+  right: -65px;
+}
+.products__nav .sliderNavigateBtn--left {
+  left: -65px;
+}
 .products__card {
   border-radius: 30px;
   background: rgba(217, 217, 217, 0.06);
@@ -1501,6 +1523,15 @@ textarea:focus-visible {
 .product-docs {
   margin-top: 50px;
 }
+.product-docs__comp {
+  gap: 15px;
+}
+.product-docs__comp .product-docs__item span {
+  font-size: 15px;
+}
+.product-docs__comp .product-docs__item p {
+  text-decoration: none;
+}
 .product-docs .about__tab {
   width: auto;
   padding: 10px 20px;
@@ -1604,7 +1635,6 @@ textarea:focus-visible {
 
 .product-related__grid {
   margin-top: 50px;
-  overflow: visible;
 }
 @media (hover: hover) {
   .product-related__grid:hover .product-related__nav {
@@ -2313,6 +2343,9 @@ textarea:focus-visible {
   .page--home:before {
     top: 210px;
   }
+  .products__nav {
+    display: none;
+  }
   .contact-block__form-card .form {
     width: 100%;
   }
@@ -2446,6 +2479,12 @@ textarea:focus-visible {
   .products__name {
     font-size: 20px;
   }
+  .products__container {
+    grid-template-columns: 100%;
+  }
+  .products__container-tabs {
+    align-items: flex-start;
+  }
   .products__card {
     padding: 20px;
   }
@@ -2486,8 +2525,12 @@ textarea:focus-visible {
     min-height: 184px;
   }
   .dealers__layout {
-    background: rgba(217, 217, 217, 0.1);
+    background: rgba(217, 217, 217, 0.0392156863);
     border-radius: 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 20px;
+    align-items: center;
     gap: 20px;
   }
   .dealers__info {
@@ -2497,6 +2540,7 @@ textarea:focus-visible {
   .dealers__info .button--primary {
     align-self: center;
     min-width: fit-content;
+    font-size: 14px;
   }
   .form__footer a {
     margin-top: 27px;
