@@ -902,6 +902,9 @@ textarea:focus-visible {
     background: rgba(255, 255, 255, 0.1490196078);
   }
 }
+.products__tab:only-child {
+  flex: 0 1 auto;
+}
 .products__layout {
   margin-top: 40px;
   grid-template-columns: 1.05fr 1fr;

@@ -1010,7 +1010,9 @@ textarea:focus-visible{
     @include hover {
       background: #FFFFFF26;
     }
-
+    &:only-child {
+      flex: 0 1 auto;
+    }
 
   }
   &__layout {
