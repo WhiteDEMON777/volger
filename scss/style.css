@@ -1545,10 +1545,6 @@ textarea:focus-visible {
 .product-docs .about__container {
   z-index: 0;
 }
-.product-docs .about__container:has(.product-docs__doc.tab__content--active) {
-  width: fit-content;
-  margin-left: auto;
-}
 .product-docs .about__text ol {
   list-style: revert;
   padding-left: 20px;

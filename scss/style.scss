@@ -1681,10 +1681,7 @@ textarea:focus-visible{
     }
     &__container {
       z-index: 0;
-      &:has(.product-docs__doc.tab__content--active) {
-        width: fit-content;
-        margin-left: auto;
-      }
+
     }
     &__text {
       ol {
